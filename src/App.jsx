@@ -16,7 +16,13 @@ const PAGES = {
   about: About,
   contact: Contact,
 };
-
+const TITLES = {
+  home: "Vexora Digital Agency",
+  services: "Services",
+  demos: "Projects",
+  about: "About",
+  contact: "Contact",
+};
 export default function App() {
   const [page, setPage] = useState(() => window.location.hash.slice(1));
   const go = (p) => {
@@ -30,6 +36,9 @@ export default function App() {
       page === "home"
         ? "Vexora Digital Agency"
         : names[page] || page[0].toUpperCase() + page.slice(1);
+  }, [page]);
+  useEffect(() => {
+    document.title = TITLES[page] || "Vexora Digital Agency";
   }, [page]);
   const View = PAGES[page] || Home;
   return (
